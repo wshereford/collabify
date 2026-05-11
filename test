@@ -1,0 +1,259 @@
+import React, { useMemo, useState } from "react";
+
+const creators = [
+  {
+    id: 1,
+    name: "JakeStateFarm",
+    niche: "Chess",
+    platform: "YouTube",
+    followers: "2.4K",
+    location: "Kentucky",
+    lookingFor: "Challenge videos, tournaments, guest appearances",
+    vibe: "Competitive / Educational",
+    collabTypes: ["Video", "Live Stream", "Tournament"],
+    bio: "Atomic chess creator building a community around variant chess, tutorials, and competitive events.",
+    verified: true,
+  },
+  {
+    id: 2,
+    name: "PixelPlays",
+    niche: "Gaming",
+    platform: "Twitch",
+    followers: "8.1K",
+    location: "Online",
+    lookingFor: "Co-streams, challenge content, funny gaming collabs",
+    vibe: "Funny / Chaotic",
+    collabTypes: ["Live Stream", "Shorts"],
+    bio: "Variety streamer focused on fast-paced games, community challenges, and collab streams.",
+    verified: false,
+  },
+  {
+    id: 3,
+    name: "StudyWithMia",
+    niche: "Education",
+    platform: "Instagram",
+    followers: "12K",
+    location: "Tennessee",
+    lookingFor: "Productivity videos, study challenges, college creator collabs",
+    vibe: "Helpful / Calm",
+    collabTypes: ["Video", "Social Post"],
+    bio: "College productivity creator sharing study tips, routines, and student lifestyle content.",
+    verified: true,
+  },
+  {
+    id: 4,
+    name: "FitFuelDaily",
+    niche: "Fitness",
+    platform: "TikTok",
+    followers: "18K",
+    location: "Online",
+    lookingFor: "Short-form challenges, athlete content, brand-style collabs",
+    vibe: "High Energy",
+    collabTypes: ["Shorts", "Social Post"],
+    bio: "Fitness creator focused on realistic gym content, protein snacks, and daily training clips.",
+    verified: false,
+  },
+  {
+    id: 5,
+    name: "RetroRanked",
+    niche: "Gaming",
+    platform: "YouTube",
+    followers: "5.6K",
+    location: "Ohio",
+    lookingFor: "Retro game rankings, guest debates, tournament-style videos",
+    vibe: "Nostalgic / Opinionated",
+    collabTypes: ["Video", "Podcast"],
+    bio: "Retro gaming YouTuber making ranking videos, collection tours, and console debates.",
+    verified: true,
+  },
+  {
+    id: 6,
+    name: "CreatorCam",
+    niche: "Tech",
+    platform: "YouTube",
+    followers: "3.9K",
+    location: "Online",
+    lookingFor: "Gear reviews, editing workflows, creator setup videos",
+    vibe: "Clean / Practical",
+    collabTypes: ["Video", "Podcast"],
+    bio: "Small tech creator helping new YouTubers improve lighting, audio, and desk setups.",
+    verified: false,
+  },
+];
+
+const platforms = ["All", "YouTube", "TikTok", "Twitch", "Instagram"];
+const niches = ["All", "Chess", "Gaming", "Education", "Fitness", "Tech"];
+const collabs = ["All", "Video", "Live Stream", "Shorts", "Podcast", "Tournament", "Social Post"];
+
+function CreatorCard({ creator }) {
+  return (
+    <article className="rounded-3xl border border-white/10 bg-slate-950 p-5 shadow-xl transition hover:-translate-y-1 hover:border-indigo-400/40">
+      <div className="flex items-start justify-between gap-4">
+        <div className="flex items-center gap-3">
+          <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-indigo-500 font-bold text-white">
+            {creator.name.slice(0, 2).toUpperCase()}
+          </div>
+          <div>
+            <div className="flex items-center gap-2">
+              <h3 className="font-bold">{creator.name}</h3>
+              {creator.verified && <span className="text-indigo-300">✓</span>}
+            </div>
+            <p className="text-sm text-slate-400">{creator.niche} creator</p>
+          </div>
+        </div>
+        <div className="rounded-xl bg-white/10 px-3 py-2 text-sm text-slate-200">
+          {creator.platform}
+        </div>
+      </div>
+
+      <p className="mt-4 min-h-[72px] text-sm leading-6 text-slate-300">{creator.bio}</p>
+
+      <div className="mt-4 space-y-2 text-sm text-slate-400">
+        <div>{creator.platform} • {creator.followers} followers</div>
+        <div>{creator.location}</div>
+      </div>
+
+      <div className="mt-4 rounded-2xl bg-white/[0.04] p-4">
+        <p className="text-xs uppercase tracking-wide text-slate-500">Looking for</p>
+        <p className="mt-1 text-sm text-slate-200">{creator.lookingFor}</p>
+      </div>
+
+      <div className="mt-4 flex flex-wrap gap-2">
+        {creator.collabTypes.map((type) => (
+          <span key={type} className="rounded-full bg-indigo-400/10 px-3 py-1 text-xs text-indigo-200">
+            {type}
+          </span>
+        ))}
+      </div>
+
+      <button className="mt-5 w-full rounded-2xl bg-white px-4 py-3 text-sm font-semibold text-slate-950 transition hover:bg-slate-200">
+        Connect
+      </button>
+    </article>
+  );
+}
+
+export default function CollabifyMVP() {
+  const [search, setSearch] = useState("");
+  const [platform, setPlatform] = useState("All");
+  const [niche, setNiche] = useState("All");
+  const [collab, setCollab] = useState("All");
+
+  const filteredCreators = useMemo(() => {
+    return creators.filter((creator) => {
+      const query = search.toLowerCase();
+      const matchesSearch =
+        creator.name.toLowerCase().includes(query) ||
+        creator.bio.toLowerCase().includes(query) ||
+        creator.lookingFor.toLowerCase().includes(query);
+      const matchesPlatform = platform === "All" || creator.platform === platform;
+      const matchesNiche = niche === "All" || creator.niche === niche;
+      const matchesCollab = collab === "All" || creator.collabTypes.includes(collab);
+      return matchesSearch && matchesPlatform && matchesNiche && matchesCollab;
+    });
+  }, [search, platform, niche, collab]);
+
+  return (
+    <div className="min-h-screen bg-slate-950 text-white">
+      <header className="border-b border-white/10 bg-slate-950">
+        <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-5">
+          <div>
+            <h1 className="text-2xl font-bold tracking-tight">Collabify</h1>
+            <p className="text-sm text-slate-400">Find creators. Build together.</p>
+          </div>
+          <button className="rounded-xl bg-white px-4 py-2 text-sm font-semibold text-slate-950 transition hover:bg-slate-200">
+            Join Beta
+          </button>
+        </div>
+      </header>
+
+      <main>
+        <section className="mx-auto grid max-w-7xl gap-10 px-6 py-14 lg:grid-cols-[1.1fr_0.9fr] lg:items-center">
+          <div>
+            <div className="mb-5 inline-flex rounded-full border border-indigo-400/30 bg-indigo-400/10 px-4 py-2 text-sm text-indigo-200">
+              Creator-to-creator collabs, without random DMs
+            </div>
+            <h2 className="max-w-3xl text-5xl font-bold tracking-tight md:text-6xl">
+              Find creators who actually want to collaborate.
+            </h2>
+            <p className="mt-6 max-w-2xl text-lg leading-8 text-slate-300">
+              Collabify helps creators search by niche, platform, audience size, and collab style so finding the right partner feels less awkward and way more intentional.
+            </p>
+            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+              <button className="rounded-2xl bg-indigo-500 px-6 py-3 font-semibold shadow-lg shadow-indigo-500/30 transition hover:bg-indigo-400">
+                Find Creators
+              </button>
+              <button className="rounded-2xl border border-white/15 px-6 py-3 font-semibold text-slate-200 transition hover:bg-white/10">
+                Post a Collab Idea
+              </button>
+            </div>
+          </div>
+
+          <div className="rounded-3xl border border-white/10 bg-white/5 p-5 shadow-2xl">
+            <div className="rounded-2xl bg-slate-900 p-5">
+              <div className="mb-4 flex items-center justify-between">
+                <p className="font-semibold">Featured Match</p>
+                <span className="rounded-full bg-emerald-400/10 px-3 py-1 text-xs text-emerald-300">92% fit</span>
+              </div>
+              <div className="rounded-2xl border border-white/10 bg-slate-950 p-5">
+                <div className="flex items-start justify-between gap-4">
+                  <div>
+                    <div className="flex items-center gap-2">
+                      <h3 className="text-xl font-bold">RetroRanked</h3>
+                      <span className="text-indigo-300">✓</span>
+                    </div>
+                    <p className="mt-1 text-sm text-slate-400">Gaming • YouTube • 5.6K followers</p>
+                  </div>
+                  <div className="rounded-xl bg-indigo-500/15 px-3 py-2 text-indigo-200">YouTube</div>
+                </div>
+                <p className="mt-5 text-slate-300">Looking for retro game rankings, guest debates, and tournament-style videos.</p>
+                <div className="mt-5 flex flex-wrap gap-2">
+                  {['Video', 'Podcast', 'Gaming'].map((tag) => (
+                    <span key={tag} className="rounded-full bg-white/10 px-3 py-1 text-xs text-slate-200">{tag}</span>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section className="mx-auto max-w-7xl px-6 pb-16">
+          <div className="rounded-3xl border border-white/10 bg-white/[0.04] p-5 md:p-6">
+            <div className="mb-5 flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
+              <div>
+                <h2 className="text-2xl font-bold">Creator Discovery</h2>
+                <p className="mt-1 text-sm text-slate-400">Search the MVP creator directory.</p>
+              </div>
+              <div className="text-sm text-slate-300">{filteredCreators.length} creators found</div>
+            </div>
+
+            <div className="grid gap-3 md:grid-cols-4">
+              <input
+                value={search}
+                onChange={(event) => setSearch(event.target.value)}
+                placeholder="Search creators..."
+                className="w-full rounded-2xl border border-white/10 bg-slate-950 px-4 py-3 text-sm outline-none transition placeholder:text-slate-600 focus:border-indigo-400"
+              />
+
+              <select value={platform} onChange={(event) => setPlatform(event.target.value)} className="rounded-2xl border border-white/10 bg-slate-950 px-4 py-3 text-sm outline-none focus:border-indigo-400">
+                {platforms.map((item) => <option key={item}>{item}</option>)}
+              </select>
+              <select value={niche} onChange={(event) => setNiche(event.target.value)} className="rounded-2xl border border-white/10 bg-slate-950 px-4 py-3 text-sm outline-none focus:border-indigo-400">
+                {niches.map((item) => <option key={item}>{item}</option>)}
+              </select>
+              <select value={collab} onChange={(event) => setCollab(event.target.value)} className="rounded-2xl border border-white/10 bg-slate-950 px-4 py-3 text-sm outline-none focus:border-indigo-400">
+                {collabs.map((item) => <option key={item}>{item}</option>)}
+              </select>
+            </div>
+
+            <div className="mt-6 grid gap-5 md:grid-cols-2 xl:grid-cols-3">
+              {filteredCreators.map((creator) => (
+                <CreatorCard key={creator.id} creator={creator} />
+              ))}
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  );
+}
